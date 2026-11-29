@@ -1,39 +1,56 @@
+"use strict";
 
-const CACHE_NAME = "gs-academy-v2";
+const CACHE_NAME = "gs-academy-v3";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./logo.png"
+  "./logo.png",
+  "./icon-192.png"
 ];
 
-// Install the new service worker and prepare the app cache.
+// Install
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      for (const file of APP_FILES) {
+        try {
+          await cache.add(file);
+        } catch (error) {
+          console.warn("Cache file skipped:", file, error);
+        }
+      }
+
+      await self.skipWaiting();
+    })()
   );
 });
 
-// Activate the new version and remove older app caches.
+// Activate and clean old app caches
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(key => key.startsWith("gs-academy-") && key !== CACHE_NAME)
-            .map(key => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
+        keys
+          .filter(
+            key =>
+              key.startsWith("gs-academy-") &&
+              key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      );
+
+      await self.clients.claim();
+    })()
   );
 });
 
-// Prefer the network so updated pages can load.
-// Use the cache when the device is offline.
+// Network first, cache fallback
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -43,37 +60,39 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(request, { cache: "no-store" });
+  event.respondWith(
+    (async () => {
+      try {
+        const response = await fetch(request);
 
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
 
-        // Save successful responses for offline use.
-        event.waitUntil(
-          cache.put(request, response.clone()).catch(() => {})
+          cache.put(request, response.clone()).catch(() => {});
+        }
+
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          const home = await caches.match("./index.html");
+
+          if (home) return home;
+        }
+
+        return new Response(
+          "Offline: यह पेज अभी उपलब्ध नहीं है। इंटरनेट चालू करके दोबारा कोशिश करें।",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
+          }
         );
       }
-
-      return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-
-      if (cached) return cached;
-
-      if (request.mode === "navigate") {
-        const home = await caches.match("./index.html");
-        if (home) return home;
-      }
-
-      return new Response(
-        "Offline: यह पेज अभी उपलब्ध नहीं है। इंटरनेट चालू करके दोबारा कोशिश करें।",
-        {
-          status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        }
-      );
-    }
-  })());
+    })()
+  );
 });
