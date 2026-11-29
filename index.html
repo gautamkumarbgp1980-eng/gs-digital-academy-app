@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -119,6 +120,7 @@ footer{text-align:center;color:#8094be;font-size:10px;margin-top:22px;line-heigh
 </header>
 
 <main>
+
 <div class="view active" id="view-home">
 <section class="hero">
 <div class="eyebrow">YOUR DIGITAL WORLD</div>
@@ -136,7 +138,7 @@ footer{text-align:center;color:#8094be;font-size:10px;margin-top:22px;line-heigh
 <div class="quick"><span>✍️</span>Create</div><div class="quick"><span>🖼️</span>Add Media</div><div class="quick"><span>☑️</span>Select</div><div class="quick"><span>🚀</span>Share</div>
 </div>
 
-<button class="live-counter-card" type="button" onclick="window.location.href='https://litepay.cybertycoons.club/btitan/Btitan.html'">
+<button class="live-counter-card" type="button" onclick="openLiveCounter()">
 <span class="live-counter-icon">📊</span>
 <span class="live-counter-copy"><strong>₿ B-TITAN LIVE COUNTER</strong><small>Real-Time Blockchain Statistics · Member Search · Investment Overview</small></span>
 <span class="live-arrow">➜</span>
@@ -171,31 +173,89 @@ footer{text-align:center;color:#8094be;font-size:10px;margin-top:22px;line-heigh
 <button class="feature" data-view="analytics"><b>📊 Analytics</b><span>Activity summary</span></button>
 <button class="feature" data-view="saved"><b>🔖 Saved Content</b><span>Save your messages</span></button>
 <button class="feature" data-view="profile"><b>👤 Profile</b><span>Manage your social links</span></button>
-<button class="feature" data-view="wallet-link"><b>🆔 Blockchain ID</b><span>Connect wallet and find your on-chain ID</span></button>
+<button class="feature" data-view="wallet-link"><b>🆔 Blockchain ID</b><span>Wallet address & blockchain lookup</span></button>
 <button class="feature" data-view="btitan"><b>₿ B-TITAN Explorer</b><span>Live Team & Slot Dashboard</span></button>
-<button class="feature live-feature" type="button" onclick="window.location.href='https://litepay.cybertycoons.club/btitan/Btitan.html'"><b>📊 B-TITAN LIVE COUNTER</b><span>Real-Time Statistics & Member Search</span></button>
+<button class="feature live-feature" type="button" onclick="openLiveCounter()"><b>📊 B-TITAN LIVE COUNTER</b><span>Real-Time Statistics & Member Search</span></button>
 </div></section>
 </div>
 
-<div class="view" id="view-history"><section class="section"><div class="section-head"><div class="section-title">📋 Post History</div><button class="btn ghost" id="clearHistoryBtn">Clear History</button></div><p class="small">यह browser activity का रिकॉर्ड है, प्रकाशित पोस्ट की पुष्टि नहीं।</p><div id="historyList"></div></section></div>
-
-<div class="view" id="view-analytics">
-<section class="section"><div class="section-title" style="margin-bottom:15px">📊 Activity Dashboard</div><div class="stat-grid">
-<div class="stat"><strong id="totalActions">0</strong><span>Recorded actions</span></div><div class="stat"><strong id="savedCount">0</strong><span>Saved messages</span></div><div class="stat"><strong id="platformCount">0</strong><span>Configured links</span></div><div class="stat"><strong id="mediaCount">0</strong><span>Media selected now</span></div></div><p class="small" style="margin-top:15px">ये local आँकड़े हैं, social reach या confirmed published posts नहीं।</p></section>
+<div class="view" id="view-history">
+<section class="section">
+<div class="section-head"><div class="section-title">📋 Post History</div><button class="btn ghost" id="clearHistoryBtn">Clear History</button></div>
+<p class="small">यह browser activity का रिकॉर्ड है, प्रकाशित पोस्ट की पुष्टि नहीं।</p>
+<div id="historyList"></div>
+</section>
 </div>
 
-<div class="view" id="view-saved"><section class="section"><div class="section-head"><div class="section-title">🔖 Saved Content</div><button class="btn gold" id="saveMessageBtn">＋ Save Current</button></div><div id="savedList"></div></section></div>
+<div class="view" id="view-analytics">
+<section class="section">
+<div class="section-title" style="margin-bottom:15px">📊 Activity Dashboard</div>
+<div class="stat-grid">
+<div class="stat"><strong id="totalActions">0</strong><span>Recorded actions</span></div>
+<div class="stat"><strong id="savedCount">0</strong><span>Saved messages</span></div>
+<div class="stat"><strong id="platformCount">0</strong><span>Configured links</span></div>
+<div class="stat"><strong id="mediaCount">0</strong><span>Media selected now</span></div>
+</div>
+<p class="small" style="margin-top:15px">ये local आँकड़े हैं, social reach या confirmed published posts नहीं।</p>
+</section>
+</div>
+
+<div class="view" id="view-saved">
+<section class="section">
+<div class="section-head"><div class="section-title">🔖 Saved Content</div><button class="btn gold" id="saveMessageBtn">＋ Save Current</button></div>
+<div id="savedList"></div>
+</section>
+</div>
 
 <div class="view" id="view-profile">
-<section class="section"><div class="section-title">👤 Profile & Social Links</div><p class="small">अपने links जोड़ें। सेटिंग्स इसी browser में सेव होंगी।</p>
-<label class="field-label" for="displayName">Display Name</label><input type="text" id="displayName" placeholder="Your name"><div id="profileFields"></div>
-<div class="action-row"><button class="btn gold" id="saveProfileBtn">Save Profile</button><button class="btn ghost" id="exportProfileBtn">Export Settings</button></div><div id="profileStatus" class="status"></div></section>
-<section class="section"><div class="section-title">🔐 Posting & Privacy</div><p class="small">इस page में social passwords या API secrets न डालें। यह app platform खोलता है; Post/Send आपको खुद करना होगा।</p><button class="btn ghost" id="installProfileBtn" style="width:100%;margin-top:10px">📲 Install App</button></section>
+<section class="section">
+<div class="section-title">👤 Profile & Social Links</div>
+<p class="small">अपने links जोड़ें। सेटिंग्स इसी browser में सेव होंगी।</p>
+<label class="field-label" for="displayName">Display Name</label>
+<input type="text" id="displayName" placeholder="Your name">
+<div id="profileFields"></div>
+<div class="action-row"><button class="btn gold" id="saveProfileBtn">Save Profile</button><button class="btn ghost" id="exportProfileBtn">Export Settings</button></div>
+<div id="profileStatus" class="status"></div>
+</section>
+<section class="section">
+<div class="section-title">🔐 Posting & Privacy</div>
+<p class="small">इस page में social passwords या API secrets न डालें। यह app platform खोलता है; Post/Send आपको खुद करना होगा।</p>
+<button class="btn ghost" id="installProfileBtn" style="width:100%;margin-top:10px">📲 Install App</button>
+</section>
+</div>
+
+<!-- BLOCKCHAIN ID INTERNAL PAGE -->
+<div class="view" id="view-wallet-link">
+<section class="section">
+<div class="section-head">
+<div class="section-title">🆔 Blockchain ID</div>
+<button class="btn gold" data-view="home">← Home</button>
+</div>
+<p class="small">अपना wallet address यहाँ save करें और BNB Chain Explorer पर देखें।</p>
+<label class="field-label" for="walletInput">BNB Chain Wallet Address</label>
+<input type="text" id="walletInput" placeholder="0x...">
+<div class="action-row">
+<button class="btn gold" id="saveWalletBtn">Save Address</button>
+<button class="btn danger" id="clearWalletBtn">Clear Address</button>
+</div>
+<div id="walletStatus" class="status"></div>
+</section>
+
+<section class="section">
+<div class="section-title">🔎 Blockchain Lookup</div>
+<p class="small">Saved wallet को BscScan पर देखें। यह केवल address lookup है, B-TITAN Member ID स्वतः नहीं निकालता।</p>
+<button class="btn" id="walletExplorerBtn" style="width:100%;margin-top:12px">OPEN WALLET ON BSCSCAN</button>
+</section>
+
+<section class="section">
+<div class="section-title">ℹ️ Blockchain Information</div>
+<p class="small">Actual B-TITAN Member ID, slot, rank या registration information दिखाने के लिए verified smart contract और उसके read functions को जोड़ना आवश्यक है। यह page wallet address save और explorer lookup का काम करता है।</p>
+</section>
 </div>
 
 <div class="view" id="view-btitan">
 <section class="section">
-<div class="section-head"><div class="section-title">₿ B-TITAN Ultimate Explorer</div><button class="btn gold" id="btitanHomeBtn">← Home</button></div>
+<div class="section-head"><div class="section-title">₿ B-TITAN Ultimate Explorer</div><button class="btn gold" data-view="home">← Home</button></div>
 <p class="small">BNB Smart Chain पर Read-only Team और Slot Dashboard.</p>
 <iframe class="btitan-frame" src="./btitan.html" title="B-TITAN Explorer" loading="lazy"></iframe>
 </section>
@@ -213,14 +273,15 @@ footer{text-align:center;color:#8094be;font-size:10px;margin-top:22px;line-heigh
 <button class="nav-item" data-view="profile"><span class="nav-icon">♙</span>Profile</button>
 <button class="nav-item" data-view="wallet-link"><span class="nav-icon">🆔</span>ID</button>
 <button class="nav-item" data-view="btitan"><span class="nav-icon">₿</span>Explorer</button>
-<button class="nav-item" type="button" onclick="window.location.href='https://litepay.cybertycoons.club/btitan/Btitan.html'"><span class="nav-icon">📊</span>Live</button>
+<button class="nav-item" type="button" onclick="openLiveCounter()"><span class="nav-icon">📊</span>Live</button>
 </nav>
 
 <script>
 "use strict";
 
 const $=id=>document.getElementById(id);
-const STORAGE={profile:"gsda_profile_v5",history:"gsda_history_v1",saved:"gsda_saved_v1"};
+const STORAGE={profile:"gsda_profile_v5",history:"gsda_history_v1",saved:"gsda_saved_v1",wallet:"gsda_wallet_v1"};
+const LIVE_URL="https://litepay.cybertycoons.club/btitan/Btitan.html";
 
 const PLATFORMS=[
 {id:"fbProfile",name:"Facebook Profile",sub:"Profile",icon:"f",color:"blue"},
@@ -242,9 +303,13 @@ function writeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return tru
 let profile=readJSON(STORAGE.profile,DEFAULT_PROFILE);
 let history=readJSON(STORAGE.history,[]);
 let saved=readJSON(STORAGE.saved,[]);
-if(!profile.links)profile=JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+if(!profile||!profile.links)profile=JSON.parse(JSON.stringify(DEFAULT_PROFILE));
 
 let mediaFile=null,mediaURL=null,installPrompt=null,shareQueue=[],shareIndex=0;
+
+function openLiveCounter(){
+window.location.href=LIVE_URL;
+}
 
 function renderPlatforms(){
 $("platformGrid").innerHTML=PLATFORMS.map(p=>`<label class="platform" data-platform="${p.id}" data-color="${p.color}"><input type="checkbox" value="${p.id}" aria-label="${p.name}"><span class="platform-icon">${p.icon}</span><strong>${p.name}</strong><small>${p.sub}</small></label>`).join("");
@@ -457,15 +522,27 @@ function renderSaved(){
 saved=readJSON(STORAGE.saved,[]);
 if(!saved.length){$("savedList").innerHTML='<div class="empty">अभी कोई saved message नहीं है।</div>';return}
 $("savedList").innerHTML=saved.map(i=>`<div class="history-item"><p>${escapeHTML(i.message)}</p><time>${escapeHTML(new Date(i.date).toLocaleString())}</time><div class="action-row"><button class="btn" data-use="${i.id}">Use Message</button><button class="btn ghost" data-copy="${i.id}">Copy</button><button class="btn danger" data-delete="${i.id}">Delete</button></div></div>`).join("");
+
 $("savedList").querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>{
-const i=saved.find(x=>String(x.id)===b.dataset.use);if(!i)return;
-$("message").value=i.message;updateCounter();navigate("home");$("message").focus();
+const i=saved.find(x=>String(x.id)===b.dataset.use);
+if(!i)return;
+$("message").value=i.message;
+updateCounter();
+navigate("home");
+$("message").focus();
 }));
-$("savedList").querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click()=>{
-const i=saved.find(x=>String(x.id)===b.dataset.copy);if(i)copyText(i.message);
+
+// FIXED COPY BUTTON SYNTAX
+$("savedList").querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+const i=saved.find(x=>String(x.id)===b.dataset.copy);
+if(i)copyText(i.message);
 }));
+
 $("savedList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{
-saved=saved.filter(x=>String(x.id)!==b.dataset.delete);writeJSON(STORAGE.saved,saved);renderSaved();updateAnalytics();
+saved=saved.filter(x=>String(x.id)!==b.dataset.delete);
+writeJSON(STORAGE.saved,saved);
+renderSaved();
+updateAnalytics();
 }));
 }
 
@@ -476,6 +553,38 @@ $("platformCount").textContent=PLATFORMS.filter(p=>profile.links[p.id]).length;
 $("mediaCount").textContent=mediaFile?"1":"0";
 }
 
+// Blockchain ID / Wallet local storage
+function loadWallet(){
+$("walletInput").value=readJSON(STORAGE.wallet,"");
+}
+
+$("saveWalletBtn").addEventListener("click",()=>{
+const address=$("walletInput").value.trim();
+if(address&&!/^0x[a-fA-F0-9]{40}$/.test(address)){
+$("walletStatus").textContent="कृपया सही 42-character wallet address डालें।";
+return;
+}
+if(writeJSON(STORAGE.wallet,address)){
+$("walletStatus").textContent=address?"Wallet address saved successfully.":"Wallet address cleared.";
+}
+});
+
+$("clearWalletBtn").addEventListener("click",()=>{
+if(!confirm("Saved wallet address clear करें?"))return;
+writeJSON(STORAGE.wallet,"");
+$("walletInput").value="";
+$("walletStatus").textContent="Wallet address cleared.";
+});
+
+$("walletExplorerBtn").addEventListener("click",()=>{
+const address=$("walletInput").value.trim();
+if(!/^0x[a-fA-F0-9]{40}$/.test(address)){
+$("walletStatus").textContent="पहले valid wallet address दर्ज करें।";
+return;
+}
+window.open("https://bscscan.com/address/"+address,"_blank","noopener,noreferrer");
+});
+
 function navigate(name){
 if(name==="studio-nav")name="home";
 document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
@@ -484,16 +593,16 @@ if(name==="history")renderHistory();
 if(name==="saved")renderSaved();
 if(name==="analytics")updateAnalytics();
 if(name==="profile")renderProfileFields();
+if(name==="wallet-link")loadWallet();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// FIXED navigation - one single handler
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
-if(b.dataset.view==="wallet-link"){window.location.href="./blockchain-id.html";}
-else{navigate(b.dataset.view);}
+navigate(b.dataset.view);
 }));
 
 $("settingsTop").addEventListener("click",()=>navigate("profile"));
-$("btitanHomeBtn").addEventListener("click",()=>navigate("home"));
 
 // -----------------------------
 // INSTALL SYSTEM
@@ -524,7 +633,7 @@ return;
 }
 
 if(isAndroid()){
-alert("Install Prompt अभी उपलब्ध नहीं है।\n\n1. Chrome में GS DIGITAL ACADEMY खोलें।\n2. Chrome के ⋮ मेनू पर जाएँ।\n3. Install app या Add to Home screen चुनें।\n4. Install दबाएँ।\n\nअगर विकल्प नहीं दिखे तो वेबसाइट को Chrome में सीधे खोलें, WhatsApp या Facebook के अंदर नहीं।");
+alert("Install करने के लिए:\n\n1. Chrome में GS DIGITAL ACADEMY खोलें।\n2. Chrome के ⋮ मेनू पर जाएँ।\n3. Install app या Add to Home screen चुनें।\n4. Install दबाएँ।\n\nअगर विकल्प नहीं दिखे तो वेबसाइट को Chrome में सीधे खोलें, WhatsApp या Facebook के अंदर नहीं।");
 return;
 }
 
@@ -542,7 +651,7 @@ try{
 installPrompt.prompt();
 const result=await installPrompt.userChoice;
 installPrompt=null;
-if(result && result.outcome==="accepted"){
+if(result&&result.outcome==="accepted"){
 alert("GS DIGITAL ACADEMY installation accepted.");
 }else{
 installHelp();
@@ -553,7 +662,6 @@ installHelp();
 }
 return;
 }
-
 installHelp();
 }
 
@@ -571,12 +679,10 @@ alert("GS DIGITAL ACADEMY successfully installed.");
 });
 
 // Service Worker
-if("serviceWorker" in navigator && location.protocol==="https:"){
+if("serviceWorker" in navigator&&location.protocol==="https:"){
 window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
-.then(reg=>{
-reg.update().catch(()=>{});
-})
+.then(reg=>{reg.update().catch(()=>{});})
 .catch(e=>console.error("Service worker registration failed",e));
 });
 }
@@ -588,6 +694,8 @@ renderHistory();
 renderSaved();
 updateCounter();
 updateAnalytics();
+loadWallet();
+
 </script>
 </body>
 </html>
