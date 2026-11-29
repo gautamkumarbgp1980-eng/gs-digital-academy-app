@@ -532,7 +532,6 @@ navigate("home");
 $("message").focus();
 }));
 
-// FIXED COPY BUTTON SYNTAX
 $("savedList").querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
 const i=saved.find(x=>String(x.id)===b.dataset.copy);
 if(i)copyText(i.message);
@@ -585,28 +584,44 @@ return;
 window.open("https://bscscan.com/address/"+address,"_blank","noopener,noreferrer");
 });
 
+// FIX: Blockchain ID now opens the dedicated blockchain-id.html page
 function navigate(name){
+
+if(name==="wallet-link"){
+window.location.href="./blockchain-id.html";
+return;
+}
+
 if(name==="studio-nav")name="home";
-document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
-document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name||(name==="home"&&b.dataset.view==="studio-nav")));
+
+document.querySelectorAll(".view").forEach(v=>
+v.classList.toggle("active",v.id==="view-"+name)
+);
+
+document.querySelectorAll(".nav-item").forEach(b=>
+b.classList.toggle(
+"active",
+b.dataset.view===name ||
+(name==="home"&&b.dataset.view==="studio-nav")
+)
+);
+
 if(name==="history")renderHistory();
 if(name==="saved")renderSaved();
 if(name==="analytics")updateAnalytics();
 if(name==="profile")renderProfileFields();
-if(name==="wallet-link")loadWallet();
+
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// FIXED navigation - one single handler
+// Navigation handler
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
 navigate(b.dataset.view);
 }));
 
 $("settingsTop").addEventListener("click",()=>navigate("profile"));
 
-// -----------------------------
 // INSTALL SYSTEM
-// -----------------------------
 
 function isStandalone(){
 return window.matchMedia("(display-mode: standalone)").matches ||
